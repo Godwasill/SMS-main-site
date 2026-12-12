@@ -114,30 +114,6 @@
     origin = undefined;
   });
 
-  // При прокрутке оставляем ссылки под фотографиями доступными для нажатия.
-  // Обёртка задаёт исходную позицию. Смещается только кнопка внутри неё.
-  const player = document.querySelector('.player');
-  const captions = [...document.querySelectorAll('.caption')];
-  let lift = 0;
-  function keepLinksClear() {
-    const bounds = player.getBoundingClientRect();
-    let next = 0;
-    for (const caption of captions) {
-      const area = caption.getBoundingClientRect();
-      if (area.top < bounds.bottom + 12 && area.bottom > bounds.top - 16) {
-        next = Math.ceil(bounds.bottom + 12 - area.top);
-        break;
-      }
-    }
-    if (lift === next) return;
-    lift = next;
-    player.style.setProperty('--shift', -lift + 'px');
-  }
-  window.addEventListener('scroll', keepLinksClear, { passive: true });
-  window.addEventListener('resize', keepLinksClear);
-  window.addEventListener('pageshow', keepLinksClear);
-  document.fonts.ready.then(keepLinksClear);
-
   // Один шаг анимации равен ширине текста. Дубликаты скрыты от скринридеров.
   const track = document.querySelector('.track');
   const line = track.firstElementChild;

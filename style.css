@@ -130,8 +130,6 @@ h1 {
 #sound {
   position: relative;
   pointer-events: auto;
-  transform: translateY(var(--shift, 0px));
-  transition: transform .18s ease-out;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -211,7 +209,7 @@ h1 {
 .action img { transition: transform .4s }
 .action:is(:hover, :focus-visible) span { opacity: 1 }
 .action:is(:hover, :focus-visible) img { transform: scale(1.08) }
-.marquee { display: grid; align-items: center; height: 184px; overflow: hidden; background: white }
+.marquee { display: grid; align-items: center; height: 184px; overflow: hidden; background: transparent }
 .track {
   display: flex;
   white-space: nowrap;
