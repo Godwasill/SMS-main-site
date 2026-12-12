@@ -125,8 +125,13 @@ h1 {
   bottom: calc(var(--button-y) + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
+  pointer-events: none;
 }
 #sound {
+  position: relative;
+  pointer-events: auto;
+  transform: translateY(var(--shift, 0px));
+  transition: transform .18s ease-out;
   display: flex;
   align-items: center;
   gap: 4px;
